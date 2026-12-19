@@ -538,6 +538,7 @@ const save=()=>{try{store.setItem(KEY,JSON.stringify(state));}catch(e){}};
 
 /* ================= Telegram ================= */
 const tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
+const inTg=!!(tg&&((tg.initDataUnsafe&&tg.initDataUnsafe.user)||(tg.platform&&tg.platform!=='unknown')));
 let userName='студент';
 if(tg){try{tg.ready();tg.expand();
   tg.setHeaderColor&&tg.setHeaderColor('#0A0F1E');tg.setBackgroundColor&&tg.setBackgroundColor('#0A0F1E');
@@ -932,7 +933,7 @@ function nextQuiz(){if(!quiz)return;quiz.i++;quiz.answered=null;
   if(quiz.i>=quiz.items.length){quiz.done=true;SFX.play('complete');haptic('ok');
     const pct=Math.round(quiz.correct/quiz.items.length*100);
     if(pct>=50)setTimeout(()=>FX.burst(innerWidth/2,innerHeight*.3,60),200);
-    if(tg)setMain('📤 Отправить результат в чат',sendQuizResult);}
+    if(inTg)setMain('📤 Отправить результат в чат',sendQuizResult);}
   renderQuiz();}
 function renderQuizResults(){const pct=Math.round(quiz.correct/quiz.items.length*100);
   const head=pct===100?'Flawless victory! 👑':pct>=80?'Excellent work! 🎉':pct>=50?'Good job! Keep going 💪':'Practice makes perfect 🌱';
@@ -943,12 +944,12 @@ function renderQuizResults(){const pct=Math.round(quiz.correct/quiz.items.length
   '<div><b style="color:var(--gold)">+'+quiz.xp+'</b><small>XP</small></div>'+
   '<div><b style="color:var(--violet)">'+quiz.best+'</b><small>серия</small></div></div>'+
   '<button class="btn btn-primary" id="quiz-again">'+I.refresh+'Ещё раз</button>'+
-  (tg?'<button class="btn btn-ghost" id="quiz-send" style="margin-top:10px">'+I.send+'Отправить результат в чат</button>':'')+
+  (inTg?'<button class="btn btn-ghost" id="quiz-send" style="margin-top:10px">'+I.send+'Отправить результат в чат</button>':'')+
   '<button class="btn btn-ghost" id="quiz-home" style="margin-top:10px">'+I.home+'На главную</button></div>';
   $('#quiz-again').onclick=startQuiz;
   $('#quiz-home').onclick=()=>{quiz=null;setMain(null);showView('home');};
   const sb=$('#quiz-send');if(sb)sb.onclick=sendQuizResult;}
-function sendQuizResult(){if(!quiz||!tg)return;
+function sendQuizResult(){if(!quiz||!inTg)return;
   const payload={type:'quiz_result',total:quiz.items.length,correct:quiz.correct,
     accuracy:Math.round(quiz.correct/quiz.items.length*100),xp:quiz.xp,best_streak:quiz.best};
   try{tg.sendData(JSON.stringify(payload));}
@@ -1006,9 +1007,9 @@ function renderProgress(){const v=$('#view-progress');
   ACH.map(a=>{const got=state.achievements.includes(a.id);
     return '<div class="badge'+(got?' got':'')+'"><span class="b-ic">'+(got?a.ic:I.lock)+'</span><span><b>'+a.name+'</b><small>'+a.desc+'</small></span></div>';}).join('')+
   '</div></div>'+
-  (tg?'<button class="btn btn-ghost reveal" id="share-progress">'+I.send+'Отправить прогресс в чат</button>':'')+
+  (inTg?'<button class="btn btn-ghost reveal" id="share-progress">'+I.send+'Отправить прогресс в чат</button>':'')+
   '<button class="btn btn-red reveal" id="reset-btn" style="margin-top:10px">'+I.refresh+'Сбросить прогресс</button>'+
-  '<p class="dim reveal" style="font-size:11.5px;text-align:center;margin-top:14px">Прогресс хранится на этом устройстве'+(tg?'':' · демо-режим вне Telegram')+'</p>';
+  '<p class="dim reveal" style="font-size:11.5px;text-align:center;margin-top:14px">Прогресс хранится на этом устройстве'+(inTg?'':' · демо-режим вне Telegram')+'</p>';
   const sh=v.querySelector('#share-progress');
   if(sh)sh.onclick=()=>{try{tg.sendData(JSON.stringify({type:'progress',xp:state.xp,level:lvl,
     known:state.known.length,learned:state.learned.length,accuracy:acc,streak:state.streak.days}));}
@@ -1031,7 +1032,7 @@ function closeModal(){modalEl.classList.add('hidden');
 /* ================= инициализация ================= */
 $('#logo-ic').innerHTML=I.cap;
 $('#flame-ic').innerHTML=I.flame;
-$('#mode-badge').textContent=tg?'mini app':'демо-режим';
+$('#mode-badge').textContent=inTg?'mini app':'демо-режим';
 $('#sound-btn').addEventListener('click',()=>{state.sound=!state.sound;save();updateHeader();
   if(state.sound){SFX.play('tab');toast('Звук включён 🔊','ok');}else{try{speechSynthesis.cancel();}catch(e){}toast('Звук выключен 🔇','info');}});
 (function letters(){const box=$('#letters');const chars='ABCDEFGHKLMNPRSTWabdeghknorstu&';
