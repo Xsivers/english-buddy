@@ -22,7 +22,6 @@
   --violet:#B78CFF; --cyan:#53D8E8;
   --serif:Georgia,'Iowan Old Style','Times New Roman',serif;
   --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --app-h:100dvh;
   --r:20px;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -53,7 +52,7 @@ input,select{font-family:inherit;color:inherit}
 
 /* ---------- каркас приложения ---------- */
 .app{
-  position:relative;z-index:1;height:var(--app-h);max-width:520px;margin:0 auto;
+  position:relative;z-index:1;height:100vh;height:100dvh;max-width:520px;margin:0 auto;
   display:flex;flex-direction:column;
   background:linear-gradient(180deg,rgba(13,21,38,.90),rgba(10,15,30,.94));
   backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
@@ -351,6 +350,13 @@ nav button.on svg{filter:drop-shadow(0 0 6px rgba(127,163,255,.7))}
 .flash-card .flip{width:100%;margin:0}
 .flash-card .face.front{min-height:min(380px,52vh)}
 .flash-grade{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+.test-scroll{flex:1;overflow-y:auto;min-height:0;padding-bottom:16px}
+.rw-ic{color:var(--gold);flex:none;display:inline-flex}
+.rw-ic svg{width:18px;height:18px;stroke:currentColor}
+.test-scroll::-webkit-scrollbar{width:8px}
+.test-scroll::-webkit-scrollbar-track{background:rgba(122,152,255,.05);border-radius:8px}
+.test-scroll::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--blue),var(--violet));border-radius:8px}
+.test-scroll{scrollbar-width:thin;scrollbar-color:var(--blue) rgba(122,152,255,.06)}
 .modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px}
 .modal.hidden{display:none}
 .modal .m-card{width:min(400px,100%);background:linear-gradient(180deg,var(--surface2),var(--ink2));
@@ -363,16 +369,16 @@ nav button.on svg{filter:drop-shadow(0 0 6px rgba(127,163,255,.7))}
 
 /* ---------- тосты и XP ---------- */
 #toasts{position:fixed;top:72px;left:50%;transform:translateX(-50%);width:min(480px,calc(100vw - 28px));z-index:130;display:flex;flex-direction:column;gap:8px;pointer-events:none}
-.toast{pointer-events:auto;display:flex;align-items:center;gap:11px;padding:12px 15px;border-radius:15px;
+.toast{pointer-events:none;display:flex;align-items:center;gap:11px;padding:12px 15px;border-radius:15px;
   background:linear-gradient(180deg,var(--surface3),var(--surface));border:1px solid var(--line2);
   box-shadow:0 12px 40px rgba(0,0,0,.55);animation:toastIn .4s cubic-bezier(.2,.8,.2,1) both;font-size:13.5px;font-weight:600}
 .toast.out{animation:toastOut .3s both}
 .toast svg{width:19px;height:19px;flex:none}
 .toast.t-ok{border-color:rgba(47,212,138,.5)} .toast.t-ok svg{stroke:var(--green)}
 .toast.t-info svg{stroke:var(--blue2)}
-.toast.t-gold{border-color:rgba(255,176,32,.55);background:linear-gradient(150deg,rgba(255,176,32,.16),var(--surface))}
+.toast.t-gold{border-color:rgba(255,176,32,.55);background:linear-gradient(150deg,#2E2512,var(--surface))}
 .toast.t-gold svg{stroke:var(--gold)}
-.toast .t-act{margin-left:auto;color:var(--gold);font-weight:800;font-size:12.5px;padding:6px 10px;border-radius:9px;border:1px solid rgba(255,176,32,.4);flex:none}
+.toast .t-act{pointer-events:auto;margin-left:auto;color:var(--gold);font-weight:800;font-size:12.5px;padding:6px 10px;border-radius:9px;border:1px solid rgba(255,176,32,.4);flex:none}
 @keyframes toastIn{from{opacity:0;transform:translateY(-18px) scale(.95)}to{opacity:1;transform:none}}
 @keyframes toastOut{to{opacity:0;transform:translateY(-14px) scale(.95)}}
 .xp-float{position:fixed;z-index:140;font-weight:800;font-size:15px;color:var(--gold);pointer-events:none;
@@ -603,7 +609,35 @@ const QUESTIONS=[
 {"id": 9, "topic": "Present Perfect: already", "question": "I have ___ passed my first exam!", "options": ["yet", "already", "ago", "last"], "correct": 1, "rule": "Already (уже) ставится между have и глаголом в 3-й форме: результат важен к настоящему моменту.", "translation": "Я уже сдал свой первый экзамен!"},
 {"id": 10, "topic": "Предлоги времени", "question": "Our lectures start ___ 9 o'clock.", "options": ["in", "on", "at", "to"], "correct": 2, "rule": "С точным временем на часах используем at: at 9 o'clock. In — с месяцами и годами, on — с днями и датами.", "translation": "Наши лекции начинаются в 9 часов."},
 {"id": 11, "topic": "Модальный глагол must", "question": "You ___ show your student ID to enter the library. It's a rule.", "options": ["must", "can", "may", "would"], "correct": 0, "rule": "Must выражает строгую обязанность, правило. Can — возможность, may — разрешение.", "translation": "Ты должен показать студенческий билет, чтобы войти в библиотеку. Это правило."},
-{"id": 12, "topic": "Сравнительная степень", "question": "This textbook is ___ than the old one.", "options": ["interesting", "more interesting", "most interesting", "the more interesting"], "correct": 1, "rule": "Сравнительная степень длинных прилагательных: more + прилагательное + than.", "translation": "Этот учебник интереснее старого."}
+{"id": 12, "topic": "Сравнительная степень", "question": "This textbook is ___ than the old one.", "options": ["interesting", "more interesting", "most interesting", "the more interesting"], "correct": 1, "rule": "Сравнительная степень длинных прилагательных: more + прилагательное + than.", "translation": "Этот учебник интереснее старого."},
+{"id": 13, "topic": "Future: going to", "question": "We ___ visit the science museum next week.", "options": ["are going to", "go to", "went to", "going to"], "correct": 0, "rule": "План/намерение на будущее: be going to + глагол.", "translation": "На следующей неделе мы собираемся посетить научный музей."},
+{"id": 14, "topic": "Future: will", "question": "I think the exam ___ easy.", "options": ["will be", "is going", "was", "be"], "correct": 0, "rule": "Предсказание/мнение о будущем: will + глагол (I think…).", "translation": "Думаю, экзамен будет лёгким."},
+{"id": 15, "topic": "Present Perfect: yet", "question": "Have you finished your essay ___?", "options": ["already", "yet", "ago", "since"], "correct": 1, "rule": "Yet — в вопросах и отрицаниях Present Perfect, ставится в конце.", "translation": "Ты уже закончил эссе?"},
+{"id": 16, "topic": "Present Perfect: for/since", "question": "She has studied English ___ five years.", "options": ["since", "for", "from", "during"], "correct": 1, "rule": "For + период (for five years), since + точка отсчёта (since 2020).", "translation": "Она изучает английский пять лет."},
+{"id": 17, "topic": "Past Continuous", "question": "At 8 p.m. yesterday I ___ for the test.", "options": ["revised", "was revising", "am revising", "revise"], "correct": 1, "rule": "Past Continuous (was/were + V-ing): действие в конкретный момент в прошлом.", "translation": "Вчера в 8 вечера я повторял материал к тесту."},
+{"id": 18, "topic": "Passive Voice (Present)", "question": "The lectures ___ in English.", "options": ["give", "are given", "gave", "giving"], "correct": 1, "rule": "Passive Voice (am/is/are + V3): подлежащее не выполняет действие само.", "translation": "Лекции читаются на английском."},
+{"id": 19, "topic": "Passive Voice (Past)", "question": "The library ___ last year.", "options": ["built", "was built", "is built", "builds"], "correct": 1, "rule": "Past Simple Passive: was/were + V3 (маркер last year).", "translation": "Библиотеку построили в прошлом году."},
+{"id": 20, "topic": "First Conditional", "question": "If you revise every day, you ___ the exam.", "options": ["pass", "will pass", "passed", "would pass"], "correct": 1, "rule": "First Conditional: if + Present Simple, will + глагол.", "translation": "Если будешь повторять каждый день, сдашь экзамен."},
+{"id": 21, "topic": "Zero Conditional", "question": "If you heat ice, it ___.", "options": ["melts", "will melt", "melted", "melting"], "correct": 0, "rule": "Zero Conditional (общеизвестные факты): if + Present Simple, Present Simple.", "translation": "Если нагревать лёд, он тает."},
+{"id": 22, "topic": "Герундий после enjoy", "question": "I enjoy ___ English podcasts.", "options": ["listen to", "listening to", "to listen", "listened"], "correct": 1, "rule": "После enjoy следующий глагол стоит с -ing.", "translation": "Мне нравится слушать английские подкасты."},
+{"id": 23, "topic": "Инфинитив после want", "question": "She wants ___ abroad.", "options": ["study", "studying", "to study", "studied"], "correct": 2, "rule": "После want — инфинитив с to.", "translation": "Она хочет учиться за границей."},
+{"id": 24, "topic": "Инфинитив после decide", "question": "We decided ___ a group project.", "options": ["do", "doing", "to do", "did"], "correct": 2, "rule": "После decide — инфинитив с to.", "translation": "Мы решили сделать групповой проект."},
+{"id": 25, "topic": "Модальный should", "question": "You ___ revise before the exam.", "options": ["should", "mustn't", "can't", "would"], "correct": 0, "rule": "Should — совет; mustn't — запрет.", "translation": "Тебе стоит повторить материал перед экзаменом."},
+{"id": 26, "topic": "Have to (обязанность)", "question": "We ___ show our student ID at the entrance.", "options": ["have to", "has to", "having to", "had to"], "correct": 0, "rule": "Have to — обязанность из-за правил; с we/they — have to.", "translation": "Мы должны показывать студенческий на входе."},
+{"id": 27, "topic": "Little / Few", "question": "There is ___ time before the deadline.", "options": ["few", "little", "many", "a few"], "correct": 1, "rule": "Little — с неисчисляемым (time), few — с исчисляемым.", "translation": "До крайнего срока мало времени."},
+{"id": 28, "topic": "A few / A little", "question": "I have ___ questions about the task.", "options": ["a little", "a few", "much", "little"], "correct": 1, "rule": "A few — немного исчисляемых (questions); a little — неисчисляемых.", "translation": "У меня есть несколько вопросов о задании."},
+{"id": 29, "topic": "Превосходная степень", "question": "This is ___ lecture of the term.", "options": ["the interesting", "the most interesting", "more interesting", "most interesting"], "correct": 1, "rule": "Превосходная степень длинных прилагательных: the most + прилагательное.", "translation": "Это самая интересная лекция семестра."},
+{"id": 30, "topic": "Исключения: good/better", "question": "Your essay is ___ than mine.", "options": ["good", "better", "best", "more good"], "correct": 1, "rule": "Good → better → best (исключение).", "translation": "Твоё эссе лучше моего."},
+{"id": 31, "topic": "Разделительный вопрос", "question": "You are a first-year student, ___?", "options": ["are you", "aren't you", "do you", "don't you"], "correct": 1, "rule": "Утверждение + отрицательный «хвостик» с тем же вспомогательным глаголом.", "translation": "Ты первокурсник, не так ли?"},
+{"id": 32, "topic": "Used to", "question": "I ___ play chess at school, but now I don't.", "options": ["use to", "used to", "am used to", "using to"], "correct": 1, "rule": "Used to + глагол: привычка/состояние в прошлом, которых сейчас нет.", "translation": "Раньше я играл в шахматы в школе, а сейчас нет."},
+{"id": 33, "topic": "Relative: who", "question": "The professor ___ teaches us is very kind.", "options": ["which", "who", "where", "whose"], "correct": 1, "rule": "Who — о людях, which — о вещах.", "translation": "Профессор, который нас учит, очень добрый."},
+{"id": 34, "topic": "Relative: which", "question": "The book ___ I borrowed is interesting.", "options": ["who", "which", "where", "when"], "correct": 1, "rule": "Which/that — о вещах и животных.", "translation": "Книга, которую я взял, интересная."},
+{"id": 35, "topic": "Наречия частотности", "question": "She ___ late for seminars.", "options": ["is never", "never is", "never be", "is ever"], "correct": 0, "rule": "Наречия частотности ставятся после глагола to be.", "translation": "Она никогда не опаздывает на семинары."},
+{"id": 36, "topic": "Фразовый: look up", "question": "If you don't know the word, ___ it ___ in the dictionary.", "options": ["look / up", "look / at", "look / for", "look / after"], "correct": 0, "rule": "Look up — искать слово в словаре/справочнике.", "translation": "Если не знаешь слово, посмотри его в словаре."},
+{"id": 37, "topic": "Фразовый: hand in", "question": "Please ___ your homework ___ on Friday.", "options": ["hand / in", "hand / out", "hand / over", "hand / down"], "correct": 0, "rule": "Hand in — сдавать работу преподавателю.", "translation": "Пожалуйста, сдайте домашнюю работу в пятницу."},
+{"id": 38, "topic": "Although / Because", "question": "___ he was tired, he finished the report.", "options": ["Although", "Because", "So", "But"], "correct": 0, "rule": "Although (хотя) — уступка; because — причина.", "translation": "Хотя он устал, он закончил отчёт."},
+{"id": 39, "topic": "Too / Enough", "question": "The text is ___ difficult for beginners.", "options": ["too", "enough", "very much", "many"], "correct": 0, "rule": "Too + прилагательное = слишком; enough ставится после прилагательного.", "translation": "Текст слишком сложный для начинающих."},
+{"id": 40, "topic": "Enough после прилагательного", "question": "He is old ___ to enter the university.", "options": ["too", "enough", "very", "such"], "correct": 1, "rule": "Enough ставится после прилагательного: old enough.", "translation": "Он достаточно взрослый, чтобы поступить в университет."}
 ];
 const IDIOMS=[
 {"idiom": "hit the books", "meaning": "усердно заниматься, засесть за учебники", "example": "I can't go out tonight — I have to hit the books.", "example_translation": "Не могу сегодня гулять — надо засесть за учебники."},
@@ -719,10 +753,6 @@ const haptic=(kind)=>{try{if(!tg||!tg.HapticFeedback)return;
   if(kind==='ok')tg.HapticFeedback.notificationOccurred('success');
   else if(kind==='bad')tg.HapticFeedback.notificationOccurred('error');
   else tg.HapticFeedback.impactOccurred(kind||'light');}catch(e){}};
-function setAppH(){const h=(tg&&tg.viewportStableHeight)?tg.viewportStableHeight:window.innerHeight;
-  document.documentElement.style.setProperty('--app-h',h+'px');}
-window.addEventListener('resize',setAppH);
-if(tg&&tg.onEvent){try{tg.onEvent('viewportChanged',setAppH);}catch(e){}}
 let mainCb=null;
 function setMain(text,cb){if(!tg||!tg.MainButton)return;try{
   if(mainCb){tg.MainButton.offClick(mainCb);mainCb=null;}
@@ -733,7 +763,7 @@ function setMain(text,cb){if(!tg||!tg.MainButton)return;try{
 function syncBack(show){if(!tg||!tg.BackButton)return;try{show?tg.BackButton.show():tg.BackButton.hide();}catch(e){}}
 if(tg&&tg.BackButton){try{tg.BackButton.onClick(()=>{
   if(!modalEl.classList.contains('hidden'))closeModal();
-  else if(!flashEl.classList.contains('hidden'))closeFlash();
+  else if(!flashEl.classList.contains('hidden'))closeTest();
   else if(!sheetEl.classList.contains('hidden'))closeSheet();});}catch(e){}}
 
 /* ================= звук (WebAudio, без файлов) ================= */
@@ -800,7 +830,8 @@ const dailyIndex=(n,salt)=>{const d=new Date();const seed=Math.floor(Date.UTC(d.
 const levelOf=xp=>Math.min(Math.floor(xp/100)+1,6);
 const sheetEl=$('#sheet'),scrimEl=$('#scrim'),flashEl=$('#flash'),modalEl=$('#modal');
 
-function toast(msg,type,action){const box=$('#toasts');const t=document.createElement('div');
+function toast(msg,type,action){if(document.body.classList.contains('testing')&&test){test.pending.push({msg,type});return;}
+  const box=$('#toasts');const t=document.createElement('div');
   t.className='toast t-'+(type||'info');
   const ic=type==='ok'?I.check:type==='gold'?I.trophy:I.star;
   t.innerHTML=ic+'<span class="grow">'+msg+'</span>';
@@ -915,7 +946,7 @@ function renderHome(keepFlip){
      :'<button class="btn btn-ghost btn-sm" data-act="reveal-idiom" style="margin-top:8px">Показать смысл</button>')+
   '</div>'+
   '<div class="quick-grid reveal">'+
-    '<button class="quick q1" data-go="words"><span class="q-ic">'+I.cards+'</span><b>Тренировка слов</b><small>'+state.known.length+' из '+WORDS.length+' выучено</small></button>'+
+    '<button class="quick q1" data-go="words"><span class="q-ic">'+I.quiz+'</span><b>Тест по словам</b><small>переводы · 4 варианта</small></button>'+
     '<button class="quick q2" data-go="quiz"><span class="q-ic">'+I.play+'</span><b>Грамматический квиз</b><small>6 вопросов · +10 XP за ответ</small></button>'+
   '</div>';
   const v=$('#view-home');
@@ -956,7 +987,7 @@ function renderWords(keepFocus){
     '<select class="sort-sel" id="w-sort"><option value="alpha"'+(wSort==='alpha'?' selected':'')+'>А–Я</option><option value="status"'+(wSort==='status'?' selected':'')+'>По статусу</option></select>'+
   '</div>'+
   '<div class="count-line">'+list.length+' из '+WORDS.length+' слов · выучено '+state.known.length+'</div>'+
-  '<button class="btn btn-primary" id="train-btn" style="margin-bottom:14px">'+I.cards+'Тренировка · '+Math.min(list.length,FLASH_SESSION)+' карт</button></div>'+
+  '<button class="btn btn-primary" id="train-btn" style="margin-bottom:14px">'+I.quiz+'Тест: переводы · '+Math.min(list.length,TEST_SESSION)+'</button></div>'+
   '<div id="word-list">'+(list.length?list.map(w=>
     '<button class="word-row reveal" data-word="'+esc(w.word)+'">'+
     '<span class="status-dot'+(state.known.includes(w.word)?' known':'')+'"></span>'+
@@ -970,7 +1001,7 @@ function renderWords(keepFocus){
   if(keepFocus&&sel){inp.focus();try{inp.setSelectionRange(selStart,selStart);}catch(e){}}
   v.querySelector('#w-sort').addEventListener('change',e=>{wSort=e.target.value;renderWords();});
   v.querySelectorAll('[data-f]').forEach(c=>c.addEventListener('click',()=>{wFilter=c.dataset.f;SFX.play('tab');renderWords();}));
-  v.querySelector('#train-btn').addEventListener('click',()=>{if(list.length)openFlash(list);else toast('Нет карточек для тренировки','info');});
+  v.querySelector('#train-btn').addEventListener('click',()=>openTest('words',list));
   v.querySelectorAll('.word-row').forEach(r=>r.addEventListener('click',()=>openSheet(r.dataset.word)));
   v.querySelectorAll('.mini-say').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();speak(b.dataset.say,b);}));
 }
@@ -995,59 +1026,92 @@ function closeSheet(){sheetEl.classList.add('hidden');scrimEl.classList.add('hid
   syncBack(!flashEl.classList.contains('hidden'));}
 scrimEl.addEventListener('click',()=>{closeSheet();closeModal();});
 
-/* ================= флеш-карточки ================= */
-let flash=null;
-function openFlash(list){const learn=shuffle(list.filter(w=>!state.known.includes(w.word)));const rev=shuffle(list.filter(w=>state.known.includes(w.word)));const deck=learn.concat(rev).slice(0,FLASH_SESSION);flash={deck,i:0,knew:0,again:0,xp:0,flipped:false};
-  flashEl.classList.remove('hidden');syncBack(true);setMain(null);renderFlash();SFX.play('flip');}
-function closeFlash(){flashEl.classList.add('hidden');flash=null;syncBack(false);refreshVisible();}
-function renderFlash(){if(!flash)return;const f=flash;
-  if(f.i>=f.deck.length){
-    flashEl.innerHTML='<div class="flash-top"><button class="icon-btn" id="fl-x">'+I.x+'</button>'+
-      '<b class="grow">Тренировка завершена!</b></div>'+
-      '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center">'+
-      '<div style="font-size:52px;margin-bottom:8px">'+(f.knew>=f.again?'🎉':'💪')+'</div>'+
-      '<div class="serif" style="font-size:24px;font-weight:700">'+(f.knew>=f.again?'Great work!':'Keep practising!')+'</div>'+
-      '<div class="result-stats" style="margin-top:18px"><div><b style="color:var(--green)">'+f.knew+'</b><small>знаю</small></div>'+
-      '<div><b style="color:var(--red)">'+f.again+'</b><small>ещё учу</small></div>'+
-      '<div><b style="color:var(--gold)">+'+f.xp+'</b><small>XP</small></div></div>'+
-      '<button class="btn btn-primary" id="fl-done" style="margin-top:8px">Готово</button></div>';
-    flashEl.querySelector('#fl-x').onclick=closeFlash;
-    flashEl.querySelector('#fl-done').onclick=closeFlash;
+/* ================= тест по словам и идиомам ================= */
+let test=null;
+const TEST_SESSION=10;
+function itemFromWord(w){return{key:w.word,prompt:w.word,tr:w.transcription,answer:w.translation,ex:w.example,exRu:w.example_translation,others:WORDS.filter(x=>x.word!==w.word).map(x=>x.translation)};}
+function itemFromIdiom(x){return{key:x.idiom,prompt:x.idiom,tr:'',answer:x.meaning,ex:x.example,exRu:x.example_translation,others:IDIOMS.filter(y=>y.idiom!==x.idiom).map(y=>y.meaning)};}
+function buildDeck(kind,list){
+  let src;
+  if(kind==='words'){src=(list||filteredWords()).map(itemFromWord);
+    const learn=shuffle(src.filter(it=>!state.known.includes(it.key)));
+    const rev=shuffle(src.filter(it=>state.known.includes(it.key)));
+    return learn.concat(rev).slice(0,TEST_SESSION);}
+  src=IDIOMS.map(itemFromIdiom);
+  const learn=shuffle(src.filter(it=>!state.learned.includes(it.key)));
+  const rev=shuffle(src.filter(it=>state.learned.includes(it.key)));
+  return learn.concat(rev).slice(0,TEST_SESSION);
+}
+function openTest(kind,list){const deck=buildDeck(kind,list);
+  if(!deck.length){toast('Нет карточек для теста','info');return;}
+  test={kind,deck,i:0,ok:0,bad:0,dont:0,xp:0,answered:null,done:false,opts:null,pending:[]};
+  flashEl.classList.remove('hidden');document.body.classList.add('testing');syncBack(true);setMain(null);renderTest();SFX.play('tab');}
+function closeTest(){const pend=test?test.pending.slice():[];flashEl.classList.add('hidden');document.body.classList.remove('testing');test=null;syncBack(false);refreshVisible();pend.forEach(t=>toast(t.msg,t.type));}
+function renderTest(){if(!test)return;const t=test;
+  if(t.done){
+    flashEl.innerHTML='<div class="flash-top"><button class="icon-btn" id="t-x">'+I.x+'</button><b class="grow">Тест завершён!</b></div>'+
+      '<div class="test-scroll" style="display:flex;flex-direction:column;justify-content:center;text-align:center">'+
+      '<div style="font-size:52px;margin-bottom:8px">'+(t.ok>=t.bad+t.dont?'🎉':'💪')+'</div>'+
+      '<div class="serif" style="font-size:24px;font-weight:700">'+(t.ok>=t.bad+t.dont?'Great work!':'Keep practising!')+'</div>'+
+      '<div class="result-stats" style="margin-top:18px;grid-template-columns:repeat(4,1fr)"><div><b style="color:var(--green)">'+t.ok+'</b><small>верно</small></div>'+
+      '<div><b style="color:var(--red)">'+t.bad+'</b><small>ошибок</small></div>'+
+      '<div><b style="color:var(--muted)">'+t.dont+'</b><small>не знаю</small></div>'+
+      '<div><b style="color:var(--gold)">+'+t.xp+'</b><small>XP</small></div></div>'+
+      (t.pending.length?'<div class="card" style="margin-top:16px;text-align:left">'+t.pending.map(r=>'<div class="row" style="gap:9px;margin:6px 0;font-size:13px"><span class="rw-ic">'+I.trophy+'</span><span>'+r.msg+'</span></div>').join('')+'</div>':'')+
+      '<button class="btn btn-primary" id="t-again" style="margin-top:8px">'+I.refresh+'Ещё сессия</button>'+
+      '<button class="btn btn-ghost" id="t-done" style="margin-top:10px">Готово</button></div>';
+    flashEl.querySelector('#t-x').onclick=closeTest;
+    flashEl.querySelector('#t-done').onclick=closeTest;
+    flashEl.querySelector('#t-again').onclick=()=>{const k=t.kind;closeTest();openTest(k);};
     SFX.play('complete');haptic('ok');FX.burst(innerWidth/2,innerHeight*.35,44);return;}
-  const w=f.deck[f.i];
-  flashEl.innerHTML='<div class="flash-top"><button class="icon-btn" id="fl-x">'+I.x+'</button>'+
-    '<div class="grow"><div class="pbar" style="margin:0"><i style="width:'+(f.i/f.deck.length*100)+'%"></i></div></div>'+
-    '<b style="font-size:13px;color:var(--muted)">'+(f.i+1)+'/'+f.deck.length+'</b></div>'+
-    '<div class="flash-card"><div class="flip'+(f.flipped?' flipped':'')+'" id="fl-card"><div class="flip-inner">'+
-      '<div class="face front" id="fl-front"><div class="row spread"><span class="tag tag-blue">карточка</span>'+
-      '<button class="say-btn" data-say="'+esc(w.word)+'">'+I.say+'</button></div>'+
-      '<div style="flex:1;display:flex;flex-direction:column;justify-content:center">'+
-      '<div class="word-big">'+esc(w.word)+'</div><div class="tr">'+esc(w.transcription)+'</div></div>'+
-      '<div class="flip-hint">'+I.flip+'Нажми, чтобы увидеть перевод</div></div>'+
-      '<div class="face back"><span class="tag tag-gold">перевод</span>'+
-      '<div class="word-big" style="font-size:26px;color:var(--gold)">'+esc(w.translation)+'</div>'+
-      '<div class="ex-block"><i>'+esc(w.example)+'</i><small>'+esc(w.example_translation)+'</small></div>'+
-      '<div class="flip-hint">Оцени, насколько хорошо ты знаешь слово 👇</div></div>'+
-    '</div></div></div>'+
-    '<div class="flash-grade"><button class="btn btn-red" id="fl-again">📖 Ещё учу</button>'+
-    '<button class="btn btn-green" id="fl-know">✅ Знаю</button></div>';
-  flashEl.querySelector('#fl-x').onclick=closeFlash;
-  const card=flashEl.querySelector('#fl-card');
-  card.addEventListener('click',e=>{if(e.target.closest('[data-say]'))return;
-    f.flipped=!f.flipped;card.classList.toggle('flipped',f.flipped);SFX.play('flip');haptic('light');});
-  flashEl.querySelector('[data-say]').addEventListener('click',e=>{e.stopPropagation();speak(w.word,e.currentTarget);});
-  flashEl.querySelector('#fl-again').onclick=e=>gradeFlash(false,e);
-  flashEl.querySelector('#fl-know').onclick=e=>gradeFlash(true,e);}
-function gradeFlash(knew,e){if(!flash)return;const f=flash,w=f.deck[f.i];
-  if(knew){f.knew++;const isNew=!state.known.includes(w.word);markKnown(w.word,true);
-    const gain=isNew?10:2;f.xp+=gain;awardXP(gain,e.clientX||innerWidth/2,e.clientY||innerHeight-90);}
-  else{f.again++;if(state.known.includes(w.word)){unmarkKnown(w.word);}haptic('bad');}
-  f.i++;f.flipped=false;renderFlash();}
+  const it=t.deck[t.i];
+  if(!t.opts)t.opts=shuffle([it.answer].concat(shuffle(it.others.filter(o=>o!==it.answer)).slice(0,3)));
+  const ans=t.answered;
+  const head='<div class="flash-top"><button class="icon-btn" id="t-x">'+I.x+'</button>'+
+    '<div class="grow"><div class="pbar" style="margin:0"><i style="width:'+(t.i/t.deck.length*100)+'%"></i></div></div>'+
+    '<b style="font-size:13px;color:var(--muted)">'+(t.i+1)+'/'+t.deck.length+'</b></div>';
+  const prompt='<div class="card" style="margin:0 0 12px"><div class="row spread">'+
+    '<span class="tag '+(t.kind==='words'?'tag-blue':'tag-violet')+'">'+(t.kind==='words'?'📚 слово':'💡 идиома')+'</span>'+
+    '<button class="say-btn" data-say="'+esc(it.prompt)+'">'+I.say+'</button></div>'+
+    '<div class="word-big" style="font-size:'+(t.kind==='words'?'32px':'24px')+'">'+esc(it.prompt)+'</div>'+
+    (it.tr?'<div class="tr">'+esc(it.tr)+'</div>':'')+
+    '<div class="dim" style="font-size:12px;margin-top:8px">'+(t.kind==='words'?'Выбери правильный перевод':'Выбери правильное значение идиомы')+'</div></div>';
+  const opts='<div class="opts" style="margin-top:0">'+t.opts.map((o,i)=>{
+      let cls='opt';
+      if(ans!=null){if(o===it.answer)cls+=' correct';else if(i===ans)cls+=' wrong';else cls+=' faded';}
+      return '<button class="'+cls+'" data-topt="'+i+'"'+(ans!=null?' disabled':'')+'><span class="letter">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>';}).join('')+'</div>';
+  const dknow='<button class="btn btn-ghost" id="t-dknow" style="margin-top:10px"'+(ans!=null?' disabled':'')+'>🤷 Не знаю — показать ответ</button>';
+  let verdict='';
+  if(ans!=null){const ok=ans!=='dk'&&t.opts[ans]===it.answer;
+    verdict='<div class="verdict '+(ok?'ok':'bad')+'"><div class="v-head">'+(ok?I.check+' '+pick(PRAISE):I.x+' '+(ans==='dk'?'Ничего страшного — теперь знаешь! 🌱':pick(ENCOURAGE)))+'</div>'+
+      '<div class="rule" style="border-color:'+(t.kind==='words'?'var(--blue)':'var(--violet)')+'"><b>'+(t.kind==='words'?'🇷🇺 Перевод:':'📌 Что значит идиома:')+'</b> '+esc(it.answer)+'</div>'+
+      '<div class="ex-block" style="border-color:var(--gold)"><i>'+esc(it.ex)+'</i><small>'+esc(it.exRu)+'</small></div></div>';}
+  const next=ans!=null?'<button class="btn btn-primary" id="t-next" style="margin-top:12px">'+(t.i+1<t.deck.length?'Дальше →':'Итоги 🏁')+'</button>':'';
+  flashEl.innerHTML=head+'<div class="test-scroll">'+prompt+opts+dknow+verdict+next+'</div>';
+  flashEl.querySelector('#t-x').onclick=closeTest;
+  flashEl.querySelector('[data-say]').addEventListener('click',e=>speak(it.prompt,e.currentTarget));
+  flashEl.querySelectorAll('[data-topt]').forEach(b=>b.addEventListener('click',e=>answerTest(+b.dataset.topt,e)));
+  const dk=flashEl.querySelector('#t-dknow');if(ans==null)dk.onclick=e=>answerTest('dk',e);
+  const nx=flashEl.querySelector('#t-next');if(nx)nx.onclick=nextTest;}
+function answerTest(idx,e){if(!test||test.answered!=null)return;const t=test,it=t.deck[t.i];
+  t.answered=idx;
+  const ok=idx!=='dk'&&t.opts[idx]===it.answer;
+  if(ok){t.ok++;
+    if(t.kind==='words'){const isNew=!state.known.includes(it.key);markKnown(it.key,true);const g=isNew?10:2;t.xp+=g;awardXP(g,e.clientX||innerWidth/2,e.clientY||innerHeight/2);}
+    else{const isNew=!state.learned.includes(it.key);if(isNew)state.learned.push(it.key);const g=isNew?15:2;t.xp+=g;awardXP(g,e.clientX||innerWidth/2,e.clientY||innerHeight/2);}
+    SFX.play('correct');haptic('ok');burstAt(e.currentTarget,18);}
+  else{if(idx==='dk')t.dont++;else t.bad++;
+    if(t.kind==='words'){if(state.known.includes(it.key))unmarkKnown(it.key);}
+    else{if(state.learned.includes(it.key)){state.learned=state.learned.filter(x=>x!==it.key);save();}}
+    SFX.play('wrong');haptic('bad');}
+  renderTest();}
+function nextTest(){if(!test)return;const t=test;t.i++;t.answered=null;t.opts=null;
+  if(t.i>=t.deck.length){t.done=true;if(t.ok>=t.bad+t.dont)setTimeout(()=>FX.burst(innerWidth/2,innerHeight*.3,50),150);}
+  renderTest();}
 
 /* ================= квиз ================= */
 let quiz=null;
 const QUIZ_LEN=6;
-const FLASH_SESSION=12;
 function renderQuiz(){const v=$('#view-quiz');
   if(!quiz){const acc=state.quiz.answered?Math.round(state.quiz.correct/state.quiz.answered*100):0;
     v.innerHTML='<div class="card reveal" style="text-align:center;padding:26px 20px">'+
@@ -1134,7 +1198,8 @@ function renderIdioms(){const v=$('#view-idioms');
   v.innerHTML='<div class="reveal"><div class="row spread" style="margin:2px 2px 12px">'+
   '<div><b class="serif" style="font-size:20px">Идиомы об учёбе</b><div class="dim" style="font-size:12px">живой язык вместо сухих правил</div></div>'+
   '<span class="tag tag-violet">'+state.learned.length+'/'+IDIOMS.length+'</span></div>'+
-  '<div class="pbar"><i style="width:'+(state.learned.length/IDIOMS.length*100)+'%;background:linear-gradient(90deg,var(--violet),var(--blue))"></i></div></div>'+
+  '<div class="pbar"><i style="width:'+(state.learned.length/IDIOMS.length*100)+'%;background:linear-gradient(90deg,var(--violet),var(--blue))"></i></div>'+
+  '<button class="btn btn-primary" id="idiom-test-btn" style="margin-top:12px">'+I.quiz+'Тест: значения идиом · '+Math.min(IDIOMS.length,TEST_SESSION)+'</button></div>'+
   IDIOMS.map((it,i)=>{const learned=state.learned.includes(it.idiom);const open=openIdiom===i;
   return '<div class="idiom-card reveal'+(learned?' learned':'')+(open?' open':'')+'" data-i="'+i+'">'+
   '<button class="idiom-head" data-toggle="'+i+'"><span class="i-check">'+I.check+'</span>'+
@@ -1143,17 +1208,12 @@ function renderIdioms(){const v=$('#view-idioms');
   '<div class="idiom-body"><div class="idiom-body-in">'+
   '<div class="meaning">🇷🇺 '+esc(it.meaning)+'</div>'+
   '<div class="ex-block" style="border-color:var(--violet)"><i>'+esc(it.example)+'</i><small>'+esc(it.example_translation)+'</small></div>'+
-  '<div class="row" style="gap:9px"><button class="btn btn-ghost btn-sm grow" data-say="'+esc(it.example)+'">'+I.say+'Прослушать</button>'+
-  '<button class="btn '+(learned?'btn-red':'btn-green')+' btn-sm grow" data-learn="'+i+'">'+(learned?'↩ Ещё учу':'✅ Выучил (+15 XP)')+'</button></div>'+
+  '<button class="btn btn-ghost btn-sm" style="width:100%" data-say="'+esc(it.example)+'">'+I.say+'Прослушать пример</button>'+
   '</div></div></div>';}).join('');
   v.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{
     const i=+b.dataset.toggle;openIdiom=openIdiom===i?null:i;SFX.play('flip');haptic('light');renderIdioms();}));
   v.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();speak(b.dataset.say,b);}));
-  v.querySelectorAll('[data-learn]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();
-    const it=IDIOMS[+b.dataset.learn];
-    if(state.learned.includes(it.idiom)){state.learned=state.learned.filter(x=>x!==it.idiom);save();toast('Идиома снова в «учу»','info');}
-    else{state.learned.push(it.idiom);burstAt(b,20);haptic('ok');awardXP(15,e.clientX,e.clientY);toast('<b>'+esc(it.idiom)+'</b> — выучено!','ok');}
-    renderIdioms();}));}
+  v.querySelector('#idiom-test-btn').addEventListener('click',()=>openTest('idioms'));}
 
 /* ================= прогресс ================= */
 function renderProgress(){const v=$('#view-progress');
@@ -1217,7 +1277,7 @@ $('#sound-btn').addEventListener('click',()=>{state.sound=!state.sound;save();up
     s.style.animationDelay=(-Math.random()*30)+'s';
     s.style.opacity=(0.035+Math.random()*0.05).toFixed(3);
     box.appendChild(s);}})();
-updateHeader();setAppH();showView('home');save();
+updateHeader();showView('home');save();
 })();
 </script>
 </body>
